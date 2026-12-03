@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pogodi broj</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #141824;
+color: #ffffff;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+.box {
+background: #1f2638;
+padding: 24px;
+border-radius: 14px;
+text-align: center;
+width: 90%;
+max-width: 340px;
+}
+input {
+width: 80%;
+padding: 10px;
+margin: 12px 0;
+border-radius: 8px;
+border: none;
+font-size: 16px;
+text-align: center;
+}
+button {
+padding: 10px 18px;
+border: none;
+border-radius: 8px;
+background: #4f8cff;
+color: white;
+font-size: 16px;
+cursor: pointer;
+margin: 4px;
+}
+.poruka {
+margin-top: 14px;
+min-height: 24px;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Pogodi broj (1–20)</h2>
+<p>Zamislim broj između 1 i 20. Možeš li ga pogoditi?</p>
+<input type="number" id="unos" min="1" max="20" placeholder="Upiši broj" />
+<br />
+<button onclick="provjeri()">Provjeri</button>
+<button onclick="novaIgra()">Nova igra</button>
+<div class="poruka" id="poruka"></div>
+<div id="pokusaji">Pokušaji: 0</div>
+</div>
+
+<script>
+let tajniBroj = Math.floor(Math.random() * 20) + 1;
+let pokusaji = 0;
+
+function provjeri() {
+const unosEl = document.getElementById("unos");
+const porukaEl = document.getElementById("poruka");
+const pokusajiEl = document.getElementById("pokusaji");
+const vrijednost = Number(unosEl.value);
+
+if (!vrijednost || vrijednost < 1 || vrijednost > 20) {
+porukaEl.textContent = "Upiši broj između 1 i 20!";
+return;
+}
+
+pokusaji++;
+pokusajiEl.textContent = "Pokušaji: " + pokusaji;
+
+if (vrijednost === tajniBroj) {
+porukaEl.textContent = "Bravo! Pogodila si u " + pokusaji + ". pokušaju!";
+} else if (vrijednost < tajniBroj) {
+porukaEl.textContent = "Premalo! Probaj veći broj.";
+} else {
+porukaEl.textContent = "Previše! Probaj manji broj.";
+}
+}
+
+function novaIgra() {
+tajniBroj = Math.floor(Math.random() * 20) + 1;
+pokusaji = 0;
+document.getElementById("unos").value = "";
+document.getElementById("poruka").textContent = "Nova igra je počela!";
+document.getElementById("pokusaji").textContent = "Pokušaji: 0";
+}
+</script>
+</body>
+</html>
+
